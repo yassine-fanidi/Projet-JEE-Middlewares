@@ -9,6 +9,7 @@ import org.fanidiyassine.ebankingbackend.enums.OperationType;
 import org.fanidiyassine.ebankingbackend.repositories.AccountOperationRepository;
 import org.fanidiyassine.ebankingbackend.repositories.BankAccountRepository;
 import org.fanidiyassine.ebankingbackend.repositories.CustomerRepository;
+import org.fanidiyassine.ebankingbackend.services.BankService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -26,6 +27,13 @@ public class EBankingBackendApplication {
     }
 
     @Bean
+    CommandLineRunner commandLineRunner(BankService bankService) {
+        return args -> {
+            bankService.consulter();
+        };
+    }
+
+    //@Bean
     CommandLineRunner start(CustomerRepository customerRepository, BankAccountRepository bankAccountRepository, AccountOperationRepository accountOperationRepository){
         return args -> {
             Stream.of("Hassan", "Yassine", "Aicha").forEach(name -> {

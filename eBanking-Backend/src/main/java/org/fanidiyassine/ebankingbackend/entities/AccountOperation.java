@@ -14,6 +14,7 @@ public class AccountOperation {
     private Long id;
     private Date oprationDate;
     private  double amount;
+    @Enumerated(EnumType.STRING)
     private OperationType type;
     @ManyToOne
     private  BankAccount bankAccount;

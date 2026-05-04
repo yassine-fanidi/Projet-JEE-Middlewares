@@ -1,6 +1,6 @@
 package org.fanidiyassine.ebankingbackend.services;
 
-import org.fanidiyassine.ebankingbackend.dtos.CustomerDTO;
+import org.fanidiyassine.ebankingbackend.dtos.*;
 import org.fanidiyassine.ebankingbackend.entities.BankAccount;
 import org.fanidiyassine.ebankingbackend.entities.CurrentAccount;
 import org.fanidiyassine.ebankingbackend.entities.Customer;
@@ -13,14 +13,14 @@ import java.util.List;
 
 public interface BankAccountService {
     CustomerDTO saveCustomer(CustomerDTO customerDTO);
-    CurrentAccount saveCurrentBankAccount(double initialBalance, double overDraft, Long customerId) throws CustomerNotFoundException;
-    SavingAccount saveSavingBankAccount(double initialBalance, double interestRate, Long customerId) throws CustomerNotFoundException;
+    CurrentAccountDTO saveCurrentBankAccount(double initialBalance, double overDraft, Long customerId) throws CustomerNotFoundException;
+    SavingAccountDTO saveSavingBankAccount(double initialBalance, double interestRate, Long customerId) throws CustomerNotFoundException;
     List<CustomerDTO> listCustomers();
-    BankAccount getBankAccount(String id) throws BankAccountNotFoundException;
+    BankAccountDTO getBankAccount(String id) throws BankAccountNotFoundException;
     void debit(String accountId, double amount, String description) throws BankAccountNotFoundException, BalanceNotSufficientException;
     void credit(String accountId, double amount, String description) throws BankAccountNotFoundException;
     void transfer(String accountIdSource, String accountIdDestination, double amount) throws BankAccountNotFoundException, BalanceNotSufficientException;
-    List<BankAccount> bankAccountList();
+    List<BankAccountDTO> bankAccountList();
 
     List<BankAccount> bankAccountListByCustomerId(Long customerId);
 
@@ -29,4 +29,8 @@ public interface BankAccountService {
     CustomerDTO updateCustomer(CustomerDTO customerDTO);
 
     void deleteCustomer(Long customerId);
+
+    List<AccountOperationDTO> accountsHistory(String accountId);
+
+    AccountHistoryDTO getAccountHistory(String accountId, int page, int size) throws BankAccountNotFoundException;
 }

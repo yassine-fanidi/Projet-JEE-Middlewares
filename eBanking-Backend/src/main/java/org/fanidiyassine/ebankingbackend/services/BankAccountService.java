@@ -1,5 +1,6 @@
 package org.fanidiyassine.ebankingbackend.services;
 
+import org.fanidiyassine.ebankingbackend.dtos.CustomerDTO;
 import org.fanidiyassine.ebankingbackend.entities.BankAccount;
 import org.fanidiyassine.ebankingbackend.entities.CurrentAccount;
 import org.fanidiyassine.ebankingbackend.entities.Customer;
@@ -14,7 +15,7 @@ public interface BankAccountService {
     Customer saveCustomer(Customer customer);
     CurrentAccount saveCurrentBankAccount(double initialBalance, double overDraft, Long customerId) throws CustomerNotFoundException;
     SavingAccount saveSavingBankAccount(double initialBalance, double interestRate, Long customerId) throws CustomerNotFoundException;
-    List<Customer> listCustomers();
+    List<CustomerDTO> listCustomers();
     BankAccount getBankAccount(String id) throws BankAccountNotFoundException;
     void debit(String accountId, double amount, String description) throws BankAccountNotFoundException, BalanceNotSufficientException;
     void credit(String accountId, double amount, String description) throws BankAccountNotFoundException;

@@ -28,34 +28,34 @@ public class EBankingBackendApplication {
         SpringApplication.run(EBankingBackendApplication.class, args);
     }
 
-    @Bean
-    CommandLineRunner commandLineRunner(BankAccountService bankAccountService) {
-        return args -> {
-            Stream.of("Karim", "Mohamed", "Nabil").forEach(name -> {
-                Customer customer = new Customer();
-                customer.setName(name);
-                customer.setEmail(name+"@gmail.com");
-                bankAccountService.saveCustomer(customer);
-            });
-            bankAccountService.listCustomers().forEach(customer -> {
-                try {
-                    bankAccountService.saveCurrentBankAccount(Math.random()*90000, 9000, customer.getId());
-                    bankAccountService.saveSavingBankAccount(Math.random()*120000, 5.5, customer.getId());
-                    List<BankAccount> bankAccounts = bankAccountService.bankAccountListByCustomerId(customer.getId());
-                    for (BankAccount bankAccount : bankAccounts) {
-                        for(int i = 0; i < 2; i++){
-                            bankAccountService.credit(bankAccount.getId(), 10000+Math.random()*120000, "Credit");
-                            bankAccountService.debit(bankAccount.getId(), 1000+Math.random()*9000, "Debit");
-                        }
-                    }
-                } catch (CustomerNotFoundException e) {
-                    e.printStackTrace();
-                } catch (BankAccountNotFoundException | BalanceNotSufficientException e) {
-                    throw new RuntimeException(e);
-                }
-            });
-        };
-    }
+//    @Bean
+//    CommandLineRunner commandLineRunner(BankAccountService bankAccountService) {
+//        return args -> {
+//            Stream.of("Karim", "Mohamed", "Nabil").forEach(name -> {
+//                Customer customer = new Customer();
+//                customer.setName(name);
+//                customer.setEmail(name+"@gmail.com");
+//                bankAccountService.saveCustomer(customer);
+//            });
+//            bankAccountService.listCustomers().forEach(customer -> {
+//                try {
+//                    bankAccountService.saveCurrentBankAccount(Math.random()*90000, 9000, customer.getId());
+//                    bankAccountService.saveSavingBankAccount(Math.random()*120000, 5.5, customer.getId());
+//                    List<BankAccount> bankAccounts = bankAccountService.bankAccountListByCustomerId(customer.getId());
+//                    for (BankAccount bankAccount : bankAccounts) {
+//                        for(int i = 0; i < 2; i++){
+//                            bankAccountService.credit(bankAccount.getId(), 10000+Math.random()*120000, "Credit");
+//                            bankAccountService.debit(bankAccount.getId(), 1000+Math.random()*9000, "Debit");
+//                        }
+//                    }
+//                } catch (CustomerNotFoundException e) {
+//                    e.printStackTrace();
+//                } catch (BankAccountNotFoundException | BalanceNotSufficientException e) {
+//                    throw new RuntimeException(e);
+//                }
+//            });
+//        };
+//    }
 
 //    @Bean
 //    CommandLineRunner commandLineRunner(BankService bankService) {

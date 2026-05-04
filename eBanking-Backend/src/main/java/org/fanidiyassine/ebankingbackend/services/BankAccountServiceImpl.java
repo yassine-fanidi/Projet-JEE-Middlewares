@@ -2,20 +2,24 @@ package org.fanidiyassine.ebankingbackend.services;
 
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.fanidiyassine.ebankingbackend.dtos.CustomerDTO;
 import org.fanidiyassine.ebankingbackend.entities.*;
 import org.fanidiyassine.ebankingbackend.enums.OperationType;
 import org.fanidiyassine.ebankingbackend.exceptions.BalanceNotSufficientException;
 import org.fanidiyassine.ebankingbackend.exceptions.BankAccountNotFoundException;
 import org.fanidiyassine.ebankingbackend.exceptions.CustomerNotFoundException;
+import org.fanidiyassine.ebankingbackend.mappers.BankAccountMapperImpl;
 import org.fanidiyassine.ebankingbackend.repositories.AccountOperationRepository;
 import org.fanidiyassine.ebankingbackend.repositories.BankAccountRepository;
 import org.fanidiyassine.ebankingbackend.repositories.CustomerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -25,6 +29,7 @@ public class BankAccountServiceImpl implements BankAccountService{
     private BankAccountRepository bankAccountRepository;
     private CustomerRepository customerRepository;
     private AccountOperationRepository accountOperationRepository;
+    private BankAccountMapperImpl dtoMapper;
 
     @Override
     public Customer saveCustomer(Customer customer) {
@@ -66,8 +71,19 @@ public class BankAccountServiceImpl implements BankAccountService{
     }
 
     @Override
-    public List<Customer> listCustomers() {
-        return customerRepository.findAll();
+    public List<CustomerDTO> listCustomers() {
+        List<Customer> customers = customerRepository.findAll();
+        /*
+        List<CustomerDTO> customerDTOs = new ArrayList<>();
+        for(Customer customer : customers) {
+            CustomerDTO customerDTO = dtoMapper.fromCustomer(customer);
+            customerDTOs.add(customerDTO);
+        }
+         */
+        List<CustomerDTO> customerDTOs = customers.stream()
+                .map(customer -> dtoMapper.fromCustomer(customer))
+                .collect(Collectors.toList());
+        return customerDTOs;
     }
 
     @Override

@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { catchError, Observable, throwError } from 'rxjs';
+import { catchError, map, Observable, throwError } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { CustomerService } from '../services/CustomerService';
 import { CustomerModel } from '../models/CustomerModel';
@@ -19,6 +19,7 @@ export class Customers implements OnInit {
   constructor(
     private customerService: CustomerService,
     private fb: FormBuilder,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -42,5 +43,29 @@ export class Customers implements OnInit {
         return throwError(err);
       }),
     )
+  }
+
+  handleDeleteCustomer(c : CustomerModel) {
+    let conf = confirm("Are you sure ?");
+    if(!conf) return;
+    this.customerService.deleteCustomer(c.id).subscribe({
+      next: (resp) => {
+        this.handleSearchCustomers();
+        this.cdr.detectChanges();
+        // this.customers$ = this.customers$?.pipe(
+        //   map(data => {
+        //     let index = data.indexOf(c);
+        //     data.slice(index,1);
+        //     return data;
+        //   })
+        // )
+        // this.customers$ = this.customers$?.pipe(
+        //   map(data => data.filter(customer => customer.id !== c.id))
+        // );
+      },
+      error: err => {
+        console.log(err);
+      }
+    })
   }
 }

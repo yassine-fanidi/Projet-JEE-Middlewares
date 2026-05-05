@@ -13,6 +13,7 @@ import java.util.List;
 @RestController
 @AllArgsConstructor
 @Slf4j
+@CrossOrigin("*")
 //@RequestMapping("/customers")
 public class CustomerRestController {
     private BankAccountService bankAccountService;

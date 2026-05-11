@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from './navbar/navbar';
+import { AuthService } from './services/auth-service';
 
 @Component({
   selector: 'app-root',
@@ -8,6 +9,11 @@ import { Navbar } from './navbar/navbar';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
+export class App implements OnInit {
   protected readonly title = signal('eBanking-Frontend');
+  constructor(private authService : AuthService) {
+  }
+  ngOnInit() {
+    this.authService.loadJwtTokenFromLocalStorage();
+  }
 }

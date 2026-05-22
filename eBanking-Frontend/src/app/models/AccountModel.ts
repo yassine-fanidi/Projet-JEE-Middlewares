@@ -1,6 +1,6 @@
 export interface AccountDetails {
   accountId:            string;
-  accountOperation: AccountOperation[];
+  accountOperationDTOS: AccountOperation[];
   accountType:          null;
   balance:              number;
   currentPage:          number;

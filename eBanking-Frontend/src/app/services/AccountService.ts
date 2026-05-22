@@ -12,6 +12,7 @@ export class AccountService {
   }
 
   public getAccount(accountId: string, page: number, size: number):Observable<AccountDetails>{
+    size=2;
     return this.http.get<AccountDetails>(this.backendHost+"/accounts/"+accountId+"/pageOperations?page="+page+"&size="+size);
   }
 }

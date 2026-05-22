@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { AccountService } from '../services/AccountService';
 import { AccountDetails } from '../models/AccountModel';
-import { Observable } from 'rxjs';
+import { catchError, Observable, throwError } from 'rxjs';
 import { AsyncPipe, DatePipe, DecimalPipe, JsonPipe, NgClass } from '@angular/common';
 
 @Component({
@@ -20,6 +20,7 @@ export class Accounts implements OnInit {
   pageSize: number = 5;
   account$!: Observable<AccountDetails>;
   operationFormGroup!: FormGroup;
+  errorMessage!: string;
 
   constructor(
     private fb: FormBuilder,
@@ -41,7 +42,12 @@ export class Accounts implements OnInit {
 
   handleSearchAccount() {
     let accountId = this.accountFormGroup.value.accountId;
-    this.account$ = this.accountService.getAccount(accountId, this.currentPage, this.pageSize);
+    this.account$ = this.accountService.getAccount(accountId, this.currentPage, this.pageSize).pipe(
+      catchError(err => {
+        this.errorMessage = err.messsage;
+        return throwError(err);
+      })
+    );
   }
 
   gotToPage(page: number) {
@@ -91,5 +97,6 @@ export class Accounts implements OnInit {
         }
       });
     }
+    this.operationFormGroup.reset();
   }
 }

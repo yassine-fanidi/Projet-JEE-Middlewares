@@ -5,6 +5,7 @@ import { AsyncPipe } from '@angular/common';
 import { CustomerService } from '../services/CustomerService';
 import { CustomerModel } from '../models/CustomerModel';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-customers',
@@ -19,6 +20,7 @@ export class Customers implements OnInit {
   constructor(
     private customerService: CustomerService,
     private fb: FormBuilder,
+    private router : Router,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -67,5 +69,9 @@ export class Customers implements OnInit {
         console.log(err);
       }
     })
+  }
+
+  handleCustomerAccounts(customer: CustomerModel) {
+    this.router.navigateByUrl("/admin/customer-accounts/"+customer.id, {state: customer});
   }
 }

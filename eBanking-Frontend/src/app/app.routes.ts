@@ -7,6 +7,7 @@ import { AdminTemplate } from './admin-template/admin-template';
 import { authenticationGuard } from './guards/authentication-guard';
 import { NotAuthorized } from './not-authorized/not-authorized';
 import { authorizationGuard } from './guards/authorization-guard';
+import { CustomerAccounts } from './customer-accounts/customer-accounts';
 
 export const routes: Routes = [
   {path: "login", component: Login},
@@ -14,6 +15,7 @@ export const routes: Routes = [
   {path: "admin", component: AdminTemplate, canActivate:[authenticationGuard], children: [
       {path: "customers", component: Customers},
       {path: "accounts", component: Accounts},
+      {path: "customer-accounts/:id", component: CustomerAccounts},
       {path: "new-customer", component: NewCustomer, canActivate: [authorizationGuard], data: {role: "ADMIN"}},
       {path: "notAuthorized", component: NotAuthorized},
     ]}
